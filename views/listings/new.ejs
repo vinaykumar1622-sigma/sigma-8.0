@@ -2,7 +2,13 @@
 <div class="row mt-1">
   <div class="col-8 offset-2">
     <h3>create a new listing</h3>
-    <form method="POST" action="/listings" novalidate class="needs-validation">
+    <form
+      method="POST"
+      action="/listings"
+      novalidate
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
       <div class="mb-1">
         <label for="title" class="form-label">Title</label>
         <input
@@ -24,13 +30,15 @@
         ></textarea>
         <div class="invalid-feedback">Please write a short description.</div>
       </div>
+    
+
       <div class="mb-1">
-        <label for="image" class="form-label">Image</label>
+        <label for="image" class="form-label">Upload listing image</label>
         <input
           class="form-control"
-          type="text"
+          type="file"
           name="listing[image]"
-          placeholder="enter image url link"
+          required
         />
       </div>
       <div class="row">
@@ -39,7 +47,6 @@
           <input
             name="listing[price]"
             placeholder="1200"
-            type="number"
             class="form-control"
             required
           />
@@ -68,8 +75,8 @@
         />
         <div class="invalid-feedback">Location should be valid.</div>
       </div>
+      
       <button class="btn btn-dark add-btn mt-1">Add</button>
     </form>
   </div>
 </div>
-<script src="/js/script.js"></script>
