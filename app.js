@@ -29,7 +29,6 @@ app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 const dbURL = process.env.ATLASDB_URL;
 
-
 const store = MongoStore.create({
   mongoUrl: dbURL,
   crypto: {
@@ -66,10 +65,6 @@ async function main() {
   await mongoose.connect(dbURL);
 }
 
-// app.get("/", (req, res) => {
-//   res.send("hii i am root");
-// });
-
 app.use(session(sessionOptions));
 app.use(flash());
 
@@ -86,15 +81,6 @@ app.use((req, res, next) => {
   res.locals.currUser = req.user;
   next();
 });
-
-// app.get("/demo", async (req, res) => {
-//   let fakeUser = new User({
-//     email: "student@gmail.com",
-//     username: "sigma-student",
-//   });
-//   let registerdUser = await User.register(fakeUser, "hello world");
-//   res.send(registerdUser);
-// });
 
 app.use("/listings", listingsRouter);
 app.use("/listings/:id/reviews", reviewsRouter);
